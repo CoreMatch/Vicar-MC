@@ -10,6 +10,7 @@ import (
 	"io"
 	"net"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/CoreMatch/Vicar/monitor"
@@ -53,6 +54,7 @@ func frame(output *bytes.Buffer, packet []byte) {
 func ping(ctx context.Context, t target) (monitor.Result, error) {
 	ctx, cancel := context.WithTimeout(ctx, 2200*time.Millisecond)
 	defer cancel()
+	t = resolve(ctx, t)
 	dialer := net.Dialer{}
 	conn, err := dialer.DialContext(ctx, "tcp", net.JoinHostPort(t.Host, strconv.Itoa(t.Port)))
 	if err != nil {
@@ -79,6 +81,18 @@ func ping(ctx context.Context, t target) (monitor.Result, error) {
 		return monitor.Result{}, err
 	}
 	return readStatus(bufio.NewReader(conn))
+}
+
+// Minecraft DNS SRV applies to names using the default port.
+func resolve(ctx context.Context, t target) target {
+	if t.Port != 25565 || net.ParseIP(t.Host) != nil || strings.EqualFold(t.Host, "localhost") {
+		return t
+	}
+	_, records, err := net.DefaultResolver.LookupSRV(ctx, "minecraft", "tcp", t.Host)
+	if err == nil && len(records) > 0 {
+		return target{Host: strings.TrimSuffix(records[0].Target, "."), Port: int(records[0].Port)}
+	}
+	return t
 }
 
 func readStatus(reader *bufio.Reader) (monitor.Result, error) {
