@@ -1,0 +1,8 @@
+/target/
+/vicar-mc
+/config/*.local.json
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.sqlite.go.lock
