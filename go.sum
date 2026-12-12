@@ -1,5 +1,5 @@
-github.com/CoreMatch/Vicar v0.0.0-20261211145306-f7463bcd5efb h1:DEfm9FWmplscIAkb/OEoErjqXoEtD/9UrIT33qcNJ/I=
-github.com/CoreMatch/Vicar v0.0.0-20261211145306-f7463bcd5efb/go.mod h1:ZdMwzEpbENpcNBj5Qd+mB6FJ0ZoKMfenouveqNGbt1c=
+github.com/CoreMatch/Vicar v0.0.0-20261212162038-2a72dc3b70d9 h1:dkYJF1J7FMJRMuealVQ9kvvaKrTed2iau5L6vOI6EB0=
+github.com/CoreMatch/Vicar v0.0.0-20261212162038-2a72dc3b70d9/go.mod h1:ZdMwzEpbENpcNBj5Qd+mB6FJ0ZoKMfenouveqNGbt1c=
 github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
 github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
 github.com/mattn/go-sqlite3 v1.14.45 h1:6KA/spDguL3KV8rnybG7ezSaE4SeMR3KC9VbUoAQaIk=
